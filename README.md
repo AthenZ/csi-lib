@@ -26,12 +26,17 @@
 > Pin a **tag**, never a branch, via a `replace` directive:
 >
 > ```
-> replace github.com/cert-manager/csi-lib => github.com/AthenZ/csi-lib v0.12.0-athenz.1
+> replace github.com/cert-manager/csi-lib => github.com/AthenZ/csi-lib v0.12.0-athenz.2
 > ```
 >
 > Tags are named `v<upstream-version>-athenz.<n>`, so `v0.12.0-athenz.1` is upstream
 > `v0.12.0` plus the first revision of the Athenz patch. The upstream base is readable
 > straight from the version string, and the reference is immutable.
+>
+> When upstream `main` is merged between releases (upstream tags are infrequent and the
+> commits in between are dependency and tooling updates), the tag keeps the last upstream
+> release as its base and bumps `<n>`. For example `v0.12.0-athenz.2` is upstream
+> `v0.12.0` plus upstream `main` as of 2026-12-02 plus the Athenz patch.
 >
 > ### Maintaining the fork
 >
